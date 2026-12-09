@@ -1,0 +1,13 @@
+---
+description: Git workflow — work on main, never create branches.
+alwaysApply: true
+---
+
+# Git: work on `main`, no branches
+
+- Work and commit directly on `main`. Do not create feature, fix, release or worktree branches, and do not open pull requests from new branches.
+- Before starting: `git fetch` and `git pull --ff-only`. The owner pushes to `main` from several devices and agents, so local is often behind.
+- Before pushing: pull again. If `main` moved, put your commits on top (`git pull --rebase`). Never force-push `main`.
+- If the checkout is on another branch, say so before committing there.
+
+Why: in Dec 2026 parallel branches from different sessions drifted apart and changed the same files, and had to be merged by hand.

@@ -4,6 +4,7 @@
 # Exclude files from being processed
 exclude:
   - README.md
+  - CLAUDE.md
   - node_modules/
   - .git/
   - .gitignore
