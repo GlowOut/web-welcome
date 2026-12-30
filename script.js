@@ -118,13 +118,15 @@ class NavigationManager {
     }
 
     toggleMenu() {
-        this.navMenu.classList.toggle('active');
-        this.navToggle.classList.toggle('active');
+        const isOpen = this.navMenu.classList.toggle('active');
+        this.navToggle.classList.toggle('active', isOpen);
+        this.navToggle.setAttribute('aria-expanded', String(isOpen));
     }
 
     closeMenu() {
         this.navMenu.classList.remove('active');
         this.navToggle.classList.remove('active');
+        this.navToggle.setAttribute('aria-expanded', 'false');
     }
 
     handleNavClick(e) {
@@ -162,6 +164,8 @@ class NavigationManager {
 class BackToTopButton {
     constructor() {
         this.button = document.getElementById('backToTop');
+        this.smallScreen = window.matchMedia('(max-width: 768px)');
+        this.lastScrollY = window.scrollY;
         this.init();
     }
 
@@ -171,11 +175,12 @@ class BackToTopButton {
     }
 
     handleScroll() {
-        if (window.scrollY > 300) {
-            this.button.classList.add('visible');
-        } else {
-            this.button.classList.remove('visible');
-        }
+        // On phones the button would sit on top of the text being read, so it
+        // only appears once the visitor scrolls back up.
+        const scrollingUp = window.scrollY < this.lastScrollY;
+        const show = window.scrollY > 300 && (scrollingUp || !this.smallScreen.matches);
+        this.button.classList.toggle('visible', show);
+        this.lastScrollY = window.scrollY;
     }
 
     scrollToTop() {
@@ -220,6 +225,28 @@ class ScrollAnimations {
                 // Optional: stop observing after animation
                 // this.observer.unobserve(entry.target);
             }
+        });
+    }
+}
+
+// ===================================
+// Feature Groups
+// ===================================
+
+// Tap-to-open on small screens, always open on larger ones.
+class FeatureGroups {
+    constructor() {
+        this.groups = document.querySelectorAll('.feature-group');
+        this.smallScreen = window.matchMedia('(max-width: 768px)');
+        this.smallScreen.addEventListener('change', () => this.update());
+        this.update();
+    }
+
+    update() {
+        const collapsible = this.smallScreen.matches;
+        this.groups.forEach((group, index) => {
+            group.open = !collapsible || index === 0;
+            group.querySelector('summary').tabIndex = collapsible ? 0 : -1;
         });
     }
 }
@@ -458,6 +485,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize scroll animations
     new ScrollAnimations();
 
+    // Initialize feature groups
+    new FeatureGroups();
+
     // Initialize active link highlighting
     new ActiveLinkHighlighter();
 
@@ -483,7 +513,10 @@ window.addEventListener('resize', debounce(() => {
     const navMenu = document.getElementById('navMenu');
     
     if (window.innerWidth > 1024) {
+        const navToggle = document.getElementById('navToggle');
         navMenu.classList.remove('active');
+        navToggle.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
     }
 }, 250));
 
@@ -544,37 +577,13 @@ class PromoModal {
         this.codeReveal = document.getElementById('promoCodeReveal');
         this.copyBtn = document.getElementById('promoCopyBtn');
         this.code = 'NEW50';
-        this.expiryDate = this.getOrCreateExpiry();
-        this.timerInterval = null;
         this.init();
-    }
-
-    getOrCreateExpiry() {
-        const stored = localStorage.getItem('promoExpiry');
-        const oneDayMs = 24 * 60 * 60 * 1000;
-        const oneWeekMs = 7 * oneDayMs;
-
-        if (stored) {
-            const expiry = new Date(parseInt(stored, 10));
-            // If the stored expiry has passed, roll it forward by 1 day
-            if (expiry <= new Date()) {
-                const newExpiry = new Date(Date.now() + oneDayMs);
-                localStorage.setItem('promoExpiry', newExpiry.getTime().toString());
-                return newExpiry;
-            }
-            return expiry;
-        }
-
-        // First visit — set expiry to 1 week from now
-        const expiry = new Date(Date.now() + oneWeekMs);
-        localStorage.setItem('promoExpiry', expiry.getTime().toString());
-        return expiry;
     }
 
     init() {
         if (!this.modal) return;
 
-        this.startTimer();
+        this.keepClearOfCookieBanner();
 
         // Show after a short delay, once per 24 hours
         const lastDismissed = localStorage.getItem('promoModalDismissed');
@@ -595,6 +604,17 @@ class PromoModal {
                 this.closeModal();
             }
         });
+    }
+
+    // The cookie banner sits on top of the modal, so centre the modal in the
+    // space above it for as long as the banner is showing.
+    keepClearOfCookieBanner() {
+        const banner = document.getElementById('cookie-banner');
+        if (!banner || !('ResizeObserver' in window)) return;
+
+        new ResizeObserver(() => {
+            this.modal.style.setProperty('--promo-bottom-inset', `${banner.offsetHeight}px`);
+        }).observe(banner);
     }
 
     openModal() {
@@ -647,39 +667,6 @@ class PromoModal {
             if (label) label.textContent = 'Copy';
             this.copyBtn.classList.remove('copied');
         }, 2200);
-    }
-
-    startTimer() {
-        this.updateTimer();
-        this.timerInterval = setInterval(() => this.updateTimer(), 1000);
-    }
-
-    updateTimer() {
-        const diff = this.expiryDate - new Date();
-
-        if (diff <= 0) {
-            // Roll forward by 1 day and keep ticking
-            const oneDayMs = 24 * 60 * 60 * 1000;
-            this.expiryDate = new Date(Date.now() + oneDayMs);
-            localStorage.setItem('promoExpiry', this.expiryDate.getTime().toString());
-            return;
-        }
-
-        const pad = n => String(n).padStart(2, '0');
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        const secs = Math.floor((diff % (1000 * 60)) / 1000);
-
-        const daysEl = document.getElementById('timerDays');
-        const hoursEl = document.getElementById('timerHours');
-        const minsEl = document.getElementById('timerMins');
-        const secsEl = document.getElementById('timerSecs');
-
-        if (daysEl) daysEl.textContent = pad(days);
-        if (hoursEl) hoursEl.textContent = pad(hours);
-        if (minsEl) minsEl.textContent = pad(mins);
-        if (secsEl) secsEl.textContent = pad(secs);
     }
 }
 

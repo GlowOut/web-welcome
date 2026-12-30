@@ -395,6 +395,8 @@
           class="nav-toggle"
           id="navToggle"
           aria-label="Toggle navigation"
+          aria-controls="navMenu"
+          aria-expanded="false"
         >
           <span></span>
           <span></span>
@@ -483,8 +485,8 @@
       <div class="hero-question-callout">
         <img
           src="Images/Have a Question.png"
-          alt="Have a question? Contact us on social media"
-          loading="eager"
+          alt=""
+          loading="lazy"
         />
         <div class="hero-social-buttons">
           <a
@@ -689,7 +691,7 @@
             </p>
             <div class="testimonial-author">
               <div class="author-avatar">
-                <img src="Images/CW.jpeg" alt="CW Artistry Studio" />
+                <img src="Images/avatar-cw.jpg" alt="CW Artistry Studio" width="168" height="168" loading="lazy" />
               </div>
               <div class="author-info">
                 <h4>CW Artistry Studio</h4>
@@ -724,7 +726,7 @@
             </p>
             <div class="testimonial-author">
               <div class="author-avatar">
-                <img src="Images/Adele.jpeg" alt="Adele Hall Makeup" />
+                <img src="Images/avatar-adele.jpg" alt="Adele Hall Makeup" width="168" height="168" loading="lazy" />
               </div>
               <div class="author-info">
                 <h4>Adele Hall Makeup</h4>
@@ -759,7 +761,7 @@
             </p>
             <div class="testimonial-author">
               <div class="author-avatar">
-                <img src="Images/AK.jpeg" alt="Simply Style by AK" />
+                <img src="Images/avatar-ak.jpg" alt="Simply Style by AK" width="168" height="168" loading="lazy" />
               </div>
               <div class="author-info">
                 <h4>Simply Style by AK</h4>
@@ -794,16 +796,16 @@
         </div>
 
         <div class="features-groups">
-          <article class="feature-group" data-aos="fade-up">
-            <div class="feature-group-header">
-              <div class="feature-icon" aria-hidden="true">
+          <details class="feature-group" open data-aos="fade-up">
+            <summary class="feature-group-header">
+              <span class="feature-icon" aria-hidden="true">
                 <i class="fas fa-calendar"></i>
-              </div>
-              <div>
+              </span>
+              <span>
                 <h3>Bookings &amp; diary</h3>
-                <p>Your day, in one place.</p>
-              </div>
-            </div>
+                <span class="feature-group-tagline">Your day, in one place.</span>
+              </span>
+            </summary>
             <ul class="feature-list">
               <li>
                 <i class="fas fa-check" aria-hidden="true"></i>
@@ -830,18 +832,18 @@
                 <span><strong>Flexible hours</strong> — holidays and dynamic working times that match real life.</span>
               </li>
             </ul>
-          </article>
+          </details>
 
-          <article class="feature-group" data-aos="fade-up" data-aos-delay="60">
-            <div class="feature-group-header">
-              <div class="feature-icon" aria-hidden="true">
+          <details class="feature-group" open data-aos="fade-up" data-aos-delay="60">
+            <summary class="feature-group-header">
+              <span class="feature-icon" aria-hidden="true">
                 <i class="fas fa-credit-card"></i>
-              </div>
-              <div>
+              </span>
+              <span>
                 <h3>Payments &amp; protection</h3>
-                <p>Get paid. Keep the diary.</p>
-              </div>
-            </div>
+                <span class="feature-group-tagline">Get paid. Keep the diary.</span>
+              </span>
+            </summary>
             <ul class="feature-list">
               <li>
                 <i class="fas fa-check" aria-hidden="true"></i>
@@ -868,18 +870,18 @@
                 <span><strong>Promotions &amp; coupons</strong> — run offers without the spreadsheet.</span>
               </li>
             </ul>
-          </article>
+          </details>
 
-          <article class="feature-group" data-aos="fade-up" data-aos-delay="120">
-            <div class="feature-group-header">
-              <div class="feature-icon" aria-hidden="true">
+          <details class="feature-group" open data-aos="fade-up" data-aos-delay="120">
+            <summary class="feature-group-header">
+              <span class="feature-icon" aria-hidden="true">
                 <i class="fas fa-users"></i>
-              </div>
-              <div>
+              </span>
+              <span>
                 <h3>Clients &amp; team</h3>
-                <p>Solo or a full salon.</p>
-              </div>
-            </div>
+                <span class="feature-group-tagline">Solo or a full salon.</span>
+              </span>
+            </summary>
             <ul class="feature-list">
               <li>
                 <i class="fas fa-check" aria-hidden="true"></i>
@@ -906,18 +908,18 @@
                 <span><strong>Unlimited clients &amp; team</strong> — no per-seat tax as you grow.</span>
               </li>
             </ul>
-          </article>
+          </details>
 
-          <article class="feature-group" data-aos="fade-up" data-aos-delay="180">
-            <div class="feature-group-header">
-              <div class="feature-icon" aria-hidden="true">
+          <details class="feature-group" open data-aos="fade-up" data-aos-delay="180">
+            <summary class="feature-group-header">
+              <span class="feature-icon" aria-hidden="true">
                 <i class="fas fa-wand-magic-sparkles"></i>
-              </div>
-              <div>
+              </span>
+              <span>
                 <h3>Grow &amp; automate</h3>
-                <p>Look bigger than a diary app.</p>
-              </div>
-            </div>
+                <span class="feature-group-tagline">Look bigger than a diary app.</span>
+              </span>
+            </summary>
             <ul class="feature-list">
               <li>
                 <i class="fas fa-check" aria-hidden="true"></i>
@@ -944,7 +946,7 @@
                 <span><strong>Your booking link</strong> — listed on GlowOut, plus email, push and SMS reminders.</span>
               </li>
             </ul>
-          </article>
+          </details>
         </div>
 
         <a href="#pricing" class="features-price-banner">
@@ -1198,71 +1200,49 @@
       <div class="modal-overlay" id="promoOverlay"></div>
       <div class="modal-content promo-modal-content">
         <button class="modal-close" id="promoClose" aria-label="Close offer">
-          <i class="fas fa-times"></i>
+          <i class="fas fa-times" aria-hidden="true"></i>
         </button>
 
-        <div class="promo-gradient-bar"></div>
-
-        <div class="promo-badge">
-          <i class="fas fa-bolt"></i> Limited Time Offer
+        <div class="promo-stub">
+          <h2 class="promo-headline" id="promoHeadline">
+            <span class="promo-percent">50%</span>
+            <span class="promo-off">off your first month</span>
+          </h2>
         </div>
 
-        <div class="promo-header">
-          <div class="promo-percent gradient-text">50%</div>
-          <h2 class="promo-headline" id="promoHeadline">First Month Half Price</h2>
-          <p class="promo-subtext">Get everything — card payments, deposits, no-show protection and more — for £14.99 a month after the offer.</p>
+        <div class="promo-body">
+          <p class="promo-price">
+            <span class="promo-price-now">£7.49</span>
+            <s class="promo-price-was">£14.99</s>
+          </p>
+          <p class="promo-terms">for your first month, then £14.99 a month</p>
+          <p class="promo-subtext">Card payments, deposits, no-show protection and every other feature included.</p>
 
-          <div class="promo-price-highlight">
-            <div class="promo-price-col promo-price-discounted">
-              <span class="promo-price-amount">£7.49</span>
-              <span class="promo-price-period">/month</span>
-              <span class="promo-price-label">for your first month</span>
-            </div>
-            <div class="promo-price-divider"></div>
-            <div class="promo-price-col promo-price-original">
-              <span class="promo-price-amount">£14.99</span>
-              <span class="promo-price-period">/month</span>
-              <span class="promo-price-label">then after</span>
+          <div class="promo-action">
+            <button class="btn promo-btn" id="promoRevealBtn">
+              <i class="fas fa-gift" aria-hidden="true"></i>
+              <span>Reveal my code</span>
+            </button>
+
+            <div class="promo-code-reveal" id="promoCodeReveal">
+              <div class="promo-code-box">
+                <span class="promo-code-text" id="promoCodeText">NEW50</span>
+                <button class="promo-copy-btn" id="promoCopyBtn" aria-label="Copy code">
+                  <i class="fas fa-copy" aria-hidden="true"></i>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <p class="promo-code-hint">Enter this code at checkout when you register.</p>
+              <a href="https://glowout.me/partners/" class="btn promo-btn" target="_blank" rel="noopener">
+                Claim offer <i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </a>
             </div>
           </div>
-        </div>
 
-        <div class="promo-timer" id="promoTimer">
-          <span class="timer-label"><i class="fas fa-clock"></i> Offer expires in:</span>
-          <div class="timer-blocks">
-            <div class="timer-block"><span id="timerDays">00</span><small>days</small></div>
-            <div class="timer-sep">:</div>
-            <div class="timer-block"><span id="timerHours">00</span><small>hrs</small></div>
-            <div class="timer-sep">:</div>
-            <div class="timer-block"><span id="timerMins">00</span><small>min</small></div>
-            <div class="timer-sep">:</div>
-            <div class="timer-block"><span id="timerSecs">00</span><small>sec</small></div>
+          <div class="promo-footer">
+            <button class="promo-dismiss" id="promoDismiss">No thanks, I'll pay full price</button>
           </div>
         </div>
-
-        <div class="promo-action">
-          <button class="btn btn-primary promo-reveal-btn" id="promoRevealBtn">
-            <i class="fas fa-gift"></i>
-            <span>Reveal My Code</span>
-          </button>
-
-          <div class="promo-code-reveal" id="promoCodeReveal">
-            <p class="promo-code-label">Your exclusive discount code:</p>
-            <div class="promo-code-box">
-              <span class="promo-code-text" id="promoCodeText">NEW50</span>
-              <button class="promo-copy-btn" id="promoCopyBtn" aria-label="Copy code">
-                <i class="fas fa-copy"></i>
-                <span>Copy</span>
-              </button>
-            </div>
-            <p class="promo-code-hint">Apply this code at checkout when you register.</p>
-            <a href="https://glowout.me/partners/" class="btn btn-primary promo-cta-btn" target="_blank" rel="noopener">
-              Claim Offer <i class="fas fa-arrow-right"></i>
-            </a>
-          </div>
-        </div>
-
-        <button class="promo-dismiss" id="promoDismiss">No thanks, I'll pay full price</button>
       </div>
     </div>
 
