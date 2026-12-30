@@ -5,6 +5,7 @@
 exclude:
   - README.md
   - CLAUDE.md
+  - tools/
   - node_modules/
   - .git/
   - .gitignore
