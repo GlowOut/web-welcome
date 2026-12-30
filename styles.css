@@ -10,6 +10,101 @@
   padding: 0;
 }
 
+/* Stand-ins shown while Inter and Playfair Display load, scaled to take up the
+   same space so text doesn't re-wrap when the real fonts arrive. The Android
+   pair covers phones without Arial or Times New Roman. */
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 100 500;
+  src: local("Arial"),
+    local("ArialMT"),
+    local("Liberation Sans");
+  size-adjust: 106.67%;
+  ascent-override: 90.93%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 600 900;
+  src: local("Arial Bold"),
+    local("Arial-BoldMT"),
+    local("Liberation Sans Bold");
+  size-adjust: 102.18%;
+  ascent-override: 94.93%;
+  descent-override: 23.49%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback Android";
+  font-weight: 100 500;
+  src: local("Roboto"),
+    local("Roboto-Regular");
+  size-adjust: 107.55%;
+  ascent-override: 90.19%;
+  descent-override: 22.31%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback Android";
+  font-weight: 600 900;
+  src: local("Roboto Bold"),
+    local("Roboto-Bold");
+  size-adjust: 109.14%;
+  ascent-override: 88.87%;
+  descent-override: 21.99%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Playfair Fallback";
+  font-weight: 400 700;
+  src: local("Times New Roman Bold"),
+    local("TimesNewRomanPS-BoldMT"),
+    local("Liberation Serif Bold");
+  size-adjust: 105.99%;
+  ascent-override: 101.89%;
+  descent-override: 23.59%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Playfair Fallback";
+  font-weight: 800 900;
+  src: local("Times New Roman Bold"),
+    local("TimesNewRomanPS-BoldMT"),
+    local("Liberation Serif Bold");
+  size-adjust: 107.7%;
+  ascent-override: 100.28%;
+  descent-override: 23.21%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Playfair Fallback Android";
+  font-weight: 400 700;
+  src: local("Noto Serif Bold"),
+    local("NotoSerif-Bold");
+  size-adjust: 90.76%;
+  ascent-override: 118.99%;
+  descent-override: 27.54%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Playfair Fallback Android";
+  font-weight: 800 900;
+  src: local("Noto Serif Bold"),
+    local("NotoSerif-Bold");
+  size-adjust: 92.22%;
+  ascent-override: 117.11%;
+  descent-override: 27.11%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* GlowOut Brand Colors */
   --glowout-color-1: #b2a3f0;
@@ -40,9 +135,11 @@
   --gradient-accent: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
 
   /* Typography */
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+  --font-sans: "Inter", "Inter Fallback", "Inter Fallback Android",
+    -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
-  --font-display: "Playfair Display", Georgia, serif;
+  --font-display: "Playfair Display", "Playfair Fallback",
+    "Playfair Fallback Android", Georgia, serif;
 
   /* Spacing */
   --spacing-xs: 0.5rem;
