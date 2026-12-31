@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<!-- Built by tools/build_pages.py. Don't edit this file. -->
+<html lang="en-GB">
+  <!--
+    GlowOut Partners - Business Software for Beauty Professionals
+    This site is for salon owners, freelancers, and mobile beauticians.
+    Customer booking site: https://glowout.me
+  -->
+  <head>
+    <meta charset="utf-8" />
+
+    <!--
+      GDPR / ConsentManager compliance:
+      Google Analytics, Google Ads and Google Tag Manager are NOT loaded
+      here. They are loaded by consent.js below ONLY after the user
+      clicks "Accept All" on the consent banner.
+
+      The script tag below queues Google Consent Mode v2 defaults so any
+      tracker that loads later (after consent) respects the
+      denied-by-default state and so that pre-consent visits never set
+      identifying cookies.
+    -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+        functionality_storage: "denied",
+        personalization_storage: "denied",
+        security_storage: "granted",
+        wait_for_update: 500,
+      });
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta name="description" content="One plan at £14.99 a month with every feature, unlimited bookings and team members, and no commission. See card fees and optional SMS packs." />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/webp" href="/Images/favicon.webp" />
+    <link rel="apple-touch-icon" href="/Images/favicon.webp" />
+    <link rel="shortcut icon" type="image/webp" href="/Images/favicon.webp" />
+    
+    <!-- Canonical URL - Explicitly set to HTTPS only version -->
+    <link rel="canonical" href="https://helloglowout.com/pricing" />
+
+    <!-- Sitemap for search engines -->
+    <link
+      rel="sitemap"
+      type="application/xml"
+      href="https://helloglowout.com/sitemap.xml"
+    />
+
+    <!-- Language alternates for canonical -->
+    <link rel="alternate" href="https://helloglowout.com/pricing" hreflang="en-gb" />
+    <link rel="alternate" href="https://helloglowout.com/pricing" hreflang="en" />
+    <link
+      rel="alternate"
+      href="https://helloglowout.com/pricing"
+      hreflang="x-default"
+    />
+
+    <!-- Force HTTPS and non-WWW redirect -->
+    <script>
+      (function () {
+        var host = window.location.hostname;
+        var protocol = window.location.protocol;
+
+        // Redirect to HTTPS if on HTTP (skip local preview)
+        if (
+          protocol === "http:" &&
+          host !== "localhost" &&
+          host !== "127.0.0.1"
+        ) {
+          window.location.href =
+            "https://helloglowout.com" +
+            window.location.pathname +
+            window.location.search;
+          return;
+        }
+
+        // Redirect www to non-www
+        if (host === "www.helloglowout.com") {
+          window.location.href =
+            "https://helloglowout.com" +
+            window.location.pathname +
+            window.location.search;
+          return;
+        }
+      })();
+    </script>
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://helloglowout.com/pricing" />
+    <meta property="og:site_name" content="GlowOut Partners" />
+    <meta property="og:title" content="Pricing: £14.99 a Month, No Commission | GlowOut Partners" />
+    <meta property="og:description" content="One plan at £14.99 a month with every feature, unlimited bookings and team members, and no commission. See card fees and optional SMS packs." />
+    <meta
+      property="og:image"
+      content="https://helloglowout.com/Images/share-salon.jpg"
+    />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:url" content="https://helloglowout.com/pricing" />
+    <meta name="twitter:title" content="Pricing: £14.99 a Month, No Commission | GlowOut Partners" />
+    <meta name="twitter:description" content="One plan at £14.99 a month with every feature, unlimited bookings and team members, and no commission. See card fees and optional SMS packs." />
+    <meta
+      name="twitter:image"
+      content="https://helloglowout.com/Images/share-salon.jpg"
+    />
+
+    <!-- Robots Meta Tag -->
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="googlebot" content="index, follow" />
+
+    <!-- Differentiation signals for Google -->
+    <meta name="application-name" content="GlowOut Partners" />
+    <meta property="article:section" content="Business Software" />
+    <meta property="og:locale" content="en_GB" />
+
+    <!-- Additional SEO Meta Tags -->
+    <meta name="author" content="GlowOut" />
+    <meta
+      name="keywords"
+      content="beauty service provider, salon management, booking calendar, beauty business, freelance beautician, salon owners, beauty appointments, stripe payments, beauty services, GlowOut partners"
+    />
+    <meta name="theme-color" content="#FF6B9D" />
+
+    <!-- Geo Tags for UK Targeting -->
+    <meta name="geo.region" content="GB" />
+    <meta name="geo.placename" content="United Kingdom" />
+
+    <title>Pricing: £14.99 a Month, No Commission | GlowOut Partners</title>
+
+    <!-- Favicon and Apple Touch Icons -->
+    <link rel="shortcut icon" href="Images/favicon.webp" />
+    <link rel="icon" type="image/webp" href="Images/favicon.webp" sizes="any" />
+    <link rel="apple-touch-icon" href="Images/favicon.webp" />
+
+    <!-- Fonts used at the top of the page -->
+    <link rel="preload" href="./fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+
+    <!-- Icons are a cut-down Font Awesome: run tools/build_icons.py after adding a new one -->
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!--
+      Google Tag Manager and the (noscript) GTM iframe have been removed
+      from the static markup. consent.js loads them after the user
+      accepts the cookie banner, so visitors who decline (or who haven't
+      yet decided) never hit googletagmanager.com.
+    -->
+
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GlowOut Partners", "item": "https://helloglowout.com/"}, {"@type": "ListItem", "position": 2, "name": "Pricing", "item": "https://helloglowout.com/pricing"}]}</script>
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+      <div class="container">
+        <div class="nav-brand">
+          <img src="Images/logo-mark.webp" alt="GlowOut" class="logo" width="40" height="40" />
+          <span class="brand-text">GlowOut Partners</span>
+        </div>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation"
+          aria-controls="navMenu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="nav-menu" id="navMenu">
+          <a href="/" class="nav-link">Home</a>
+          <a href="/features" class="nav-link">Features</a>
+          <a href="/pricing" aria-current="page" class="nav-link active">Pricing</a>
+          <a href="https://glowout.me/partners/" class="nav-link nav-login"
+            >Partner Login</a
+          >
+
+          <!-- More dropdown (desktop) -->
+          <div class="nav-more" id="navMore">
+            <button class="nav-more-btn" id="navMoreBtn" aria-expanded="false" aria-haspopup="true" aria-label="More links">
+              <span class="nav-more-bars">
+                <span></span>
+                <span></span>
+                <span></span>
+              </span>
+            </button>
+            <div class="nav-more-dropdown" id="navMoreDropdown" role="menu">
+              <a href="/freelancers" class="nav-more-link" role="menuitem">
+                <i class="fas fa-user"></i> For freelancers
+              </a>
+              <a href="/salons" class="nav-more-link" role="menuitem">
+                <i class="fas fa-shop"></i> For salons
+              </a>
+              <a href="/#customers" class="nav-more-link" role="menuitem">
+                <i class="fas fa-users"></i> Customers
+              </a>
+              <a href="/#testimonials" class="nav-more-link" role="menuitem">
+                <i class="fas fa-star"></i> Testimonials
+              </a>
+              <a href="https://glowout.me/partners/ambassadors" class="nav-more-link" role="menuitem" rel="noopener">
+                <i class="fas fa-handshake"></i> Become an Ambassador
+              </a>
+            </div>
+          </div>
+
+          <!-- Mobile-only flat links (shown when hamburger is open) -->
+          <a href="/freelancers" class="nav-link nav-link-mobile-only">For freelancers</a>
+          <a href="/salons" class="nav-link nav-link-mobile-only">For salons</a>
+          <a href="/#customers" class="nav-link nav-link-mobile-only">Customers</a>
+          <a href="/#testimonials" class="nav-link nav-link-mobile-only">Testimonials</a>
+          <a href="https://glowout.me/partners/ambassadors" class="nav-link nav-link-mobile-only" rel="noopener">Become an Ambassador</a>
+
+          <div class="nav-actions">
+            <div class="nav-social">
+              <a
+                href="https://www.facebook.com/GlowOutOfficial"
+                target="_blank"
+                rel="noopener"
+                aria-label="Facebook"
+              >
+                <i class="fab fa-facebook"></i>
+              </a>
+              <a
+                href="https://www.instagram.com/glowoutofficial/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Instagram"
+              >
+                <i class="fab fa-instagram"></i>
+              </a>
+            </div>
+
+            <button
+              class="theme-toggle"
+              id="themeToggle"
+              aria-label="Toggle dark mode"
+            >
+              <i class="fas fa-moon"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero-copy">
+          <h1>One price, everything included</h1>
+          <p>£14.99 a month for every feature, with unlimited bookings, clients, services and team members. No commission and no hidden charges.</p>
+          <a href="https://glowout.me/partners/" class="btn page-btn" target="_blank" rel="noopener">
+            Get started <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing">
+      <div class="container">
+        <article class="pricing-hero">
+          <div class="pricing-hero-main">
+            <span class="pricing-badge">Glow</span>
+            <div class="price">
+              <span class="currency">£</span>
+              <span class="amount">14.99</span>
+            </div>
+            <p class="period">per month, everything included</p>
+            <p class="pricing-hero-copy">
+              Card payments, deposits, team logins, Glowy AI, gift cards,
+              waitlists, reports — the lot. New features land here too.
+            </p>
+            <a
+              href="https://glowout.me/partners/"
+              class="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get started
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <ul class="pricing-hero-perks">
+            <li>
+              <i class="fas fa-check" aria-hidden="true"></i>
+              Unlimited bookings, clients, services and team members
+            </li>
+            <li>
+              <i class="fas fa-check" aria-hidden="true"></i>
+              Stripe card payments, deposits and no-show protection
+            </li>
+            <li>
+              <i class="fas fa-check" aria-hidden="true"></i>
+              Multi-location, consultation forms and your own booking link
+            </li>
+            <li>
+              <i class="fas fa-check" aria-hidden="true"></i>
+              Glowy AI, gift cards, waitlists, courses and packages
+            </li>
+            <li>
+              <i class="fas fa-check" aria-hidden="true"></i>
+              Revenue reports, gallery, reviews and SMS reminders
+            </li>
+          </ul>
+        </article>
+
+        <div class="pricing-notes">
+          <article class="pricing-note" id="payment-fees">
+            <h3>
+              <i class="fas fa-credit-card" aria-hidden="true"></i>
+              Payment processing
+            </h3>
+            <ul>
+              <li><strong>Card payments</strong> 1.5% + 20p</li>
+              <li><strong>Klarna</strong> 4.99% + 35p</li>
+            </ul>
+            <p>
+              We partner with Stripe. On a £50 service the card fee is about
+              £0.95, so you receive about £49.05. GlowOut doesn’t add a cut.
+              Fees can vary by card type and region — Stripe sets the exact
+              charge.
+            </p>
+          </article>
+
+          <article class="pricing-note">
+            <h3>
+              <i class="fas fa-comment-sms" aria-hidden="true"></i>
+              Optional SMS packs
+            </h3>
+            <ul>
+              <li><strong>100 texts</strong> £6</li>
+              <li><strong>500 texts</strong> £27</li>
+              <li><strong>1,000 texts</strong> £50</li>
+            </ul>
+            <p>
+              Email and push reminders are included. SMS is optional if you
+              want texts as well.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+        <section class="info">
+      <div class="container">
+        <h2 class="section-title">Questions about pricing</h2>
+        <div class="faq">
+          <details class="faq-item">
+            <summary>Does GlowOut take commission?</summary>
+            <p>No. You pay £14.99 a month and GlowOut doesn’t take a cut of your bookings.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What does it cost to take card payments?</summary>
+            <p>Stripe processes card payments at 1.5% + 20p, and Klarna at 4.99% + 35p. On a £50 service paid by card, you receive about £49.05. Fees can vary by card type and region.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I pay more for a bigger team?</summary>
+            <p>No. Team members are unlimited on the same plan, and each person can have their own login.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I have to buy text messages?</summary>
+            <p>No. Email and push reminders are included. SMS packs are optional: 100 texts for £6, 500 for £27 or 1,000 for £50.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is it worth it if I work on my own?</summary>
+            <p>GlowOut is built for freelancers and mobile beauticians as well as salons. You get every feature, including deposits, no-show protection and your own booking link.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-more">
+      <div class="container">
+        <h2>Ready when you are</h2>
+        <p>£14.99 a month, every feature included.</p>
+        <a href="https://glowout.me/partners/" class="btn page-btn" target="_blank" rel="noopener">
+          Get started <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <nav class="page-more-links" aria-label="More about GlowOut Partners">
+          <a href="/features">Features</a>
+          <a href="/freelancers">For freelancers</a>
+          <a href="/salons">For salons</a>
+        </nav>
+      </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img src="Images/logo-mark.webp" alt="GlowOut" class="footer-logo" width="50" height="50" loading="lazy" />
+            <p>Bringing beauty services into the future</p>
+            <div class="footer-social">
+              <a
+                href="https://www.facebook.com/GlowOutOfficial"
+                target="_blank"
+                rel="noopener"
+                aria-label="Facebook"
+              >
+                <i class="fab fa-facebook"></i>
+              </a>
+              <a
+                href="https://www.instagram.com/glowoutofficial/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Instagram"
+              >
+                <i class="fab fa-instagram"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <div class="footer-column">
+              <h4>Explore</h4>
+              <ul>
+                <li><a href="/features">Features</a></li>
+                <li><a href="/pricing">Pricing</a></li>
+                <li><a href="/freelancers">For freelancers</a></li>
+                <li><a href="/salons">For salons</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-column">
+              <h4>Site Links</h4>
+              <ul>
+                <li><a href="https://glowout.me">GlowOut</a></li>
+                <li>
+                  <a href="https://glowout.me/partners/" rel="noopener"
+                    >Partner Registration</a
+                  >
+                </li>
+                <li>
+                  <a href="https://glowout.me/partners/" rel="noopener"
+                    >Partner Login</a
+                  >
+                </li>
+                <li>
+                  <a href="https://glowout.me/partners/ambassadors" rel="noopener"
+                    >Become an Ambassador</a
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div class="footer-column">
+              <h4>Help & Support</h4>
+              <ul>
+                <li>
+                  <a href="https://glowout.me/privacy-policy">Privacy Policy</a>
+                </li>
+                <li>
+                  <a href="https://glowout.me/terms-conditions"
+                    >Terms & Conditions</a
+                  >
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="cookie-settings-link"
+                    onclick="if(window.GlowOutConsent)window.GlowOutConsent.openSettings();return false;"
+                  >Cookie settings</button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2025 GlowOut. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+      <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!--
+      Cookie consent banner.
+      Shown until the user clicks Accept or Reject. consent.js loads
+      Google Analytics / Ads / Tag Manager only after Accept and clears
+      any previously-set GA/Ads cookies on Reject.
+    -->
+    <div
+      id="cookie-banner"
+      class="cookie-banner"
+      role="dialog"
+      aria-label="Cookie consent"
+      hidden
+    >
+      <div class="cookie-banner__inner">
+        <div class="cookie-banner__text">
+          <h2 class="cookie-banner__title">We value your privacy</h2>
+          <p class="cookie-banner__desc">
+            We use cookies and similar technologies (Google Analytics and Google
+            Ads) to understand how this site is used, measure ad performance,
+            and improve our service. You can change your choice anytime via the
+            "Cookie settings" link in the footer.
+            <a href="https://glowout.me/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.
+          </p>
+        </div>
+        <div class="cookie-banner__actions">
+          <button
+            id="cookie-banner-reject"
+            type="button"
+            class="cookie-banner__btn cookie-banner__btn--secondary"
+          >
+            Reject All
+          </button>
+          <button
+            id="cookie-banner-accept"
+            type="button"
+            class="cookie-banner__btn cookie-banner__btn--primary"
+          >
+            Accept All
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js" defer></script>
+    <script src="./consent.js" defer></script>
+  </body>
+</html>

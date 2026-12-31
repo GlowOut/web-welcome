@@ -356,7 +356,8 @@ class ActiveLinkHighlighter {
             if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
                 this.navLinks.forEach(link => {
                     link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${sectionId}`) {
+                    // Features and Pricing also have pages of their own (/features).
+                    if ([`#${sectionId}`, `/${sectionId}`].includes(link.getAttribute('href'))) {
                         link.classList.add('active');
                     }
                 });

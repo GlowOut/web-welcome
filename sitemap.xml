@@ -1,19 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://helloglowout.com/</loc>
-    <lastmod>2025-12-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://helloglowout.com/Images/bg_img.webp</image:loc>
-      <image:title>GlowOut Logo</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://helloglowout.com/Images/hero imageHD.webp</image:loc>
-      <image:title>GlowOut Partners Hero Image</image:title>
-    </image:image>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://helloglowout.com/features</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://helloglowout.com/pricing</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://helloglowout.com/freelancers</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://helloglowout.com/salons</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
 </urlset>
-
